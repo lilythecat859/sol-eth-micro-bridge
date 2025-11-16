@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><title>Micro Sol → ETH Bridge</title></head>
+<body>
+  <h1>Swap SOL → ETH (Micro)</h1>
+  <button id="swapBtn">Send 0.1 SOL</button>
+  <button id="claimBtn">Claim ETH</button>
+
+  <script type="module">
+    const ETH_RPC = 'https://goerli.infura.io/v3/YOUR_INFURA_KEY';
+    const CONTRACT = '0xYOUR_DEPLOYED_CONTRACT';
+
+    document.getElementById('swapBtn').onclick = async () => {
+      alert("SOL swap simulated (replace with real Solana tx)");
+      localStorage.setItem('proof', 'dummy-proof-123456');
+    };
+
+    document.getElementById('claimBtn').onclick = async () => {
+      const proof = localStorage.getItem('proof');
+      const provider = new ethers.providers.JsonRpcProvider(ETH_RPC);
+      const signer = new ethers.Wallet('0xYOUR_PRIVATE_KEY', provider);
+      const abi = ["function verifyAndMint(bytes32 proof,uint256 amount) external"];
+      const contract = new ethers.Contract(CONTRACT, abi, signer);
+      const tx = await contract.verifyAndMint('0x' + proof, ethers.utils.parseUnits("50", 6)); // 50 USDC
+      alert("Mint tx: " + tx.hash);
+    };
+  </script>
+</body>
+</html>
